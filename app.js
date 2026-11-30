@@ -2,18 +2,18 @@ const form = document.querySelector("#controls");
 const artwork = document.querySelector("#art");
 const status = document.querySelector("#status");
 const palettes = {
-  berry: ["#3b1147", "#ff934d", "#fff3de", "#1d1220"],
-  ink: ["#102d33", "#82e3be", "#e8ffed", "#102d33"],
-  plum: ["#391851", "#f5ef6c", "#fff2df", "#391851"],
+  berry: ["#3b1147", "#ff934d", "#fff3de"],
+  ink: ["#102d33", "#82e3be", "#e8ffed"],
+  plum: ["#391851", "#f5ef6c", "#fff2df"],
 };
 
 function updateArt() {
-  const [base, accent, text, footer] = palettes[form.elements.palette.value];
+  const [base, accent, text] = palettes[form.elements.palette.value];
   document.querySelector("#base").setAttribute("fill", base);
   document.querySelector("#shape").setAttribute("fill", accent);
   document.querySelector("#lines").setAttribute("stroke", accent);
   document.querySelector("#words").setAttribute("fill", text);
-  document.querySelector("#art-footer").setAttribute("fill", footer);
+  document.querySelector("#footer-background").setAttribute("fill", base);
   for (const name of ["headline", "detail", "footer"]) {
     const line = document.querySelector("#art-" + name);
     line.textContent = form.elements[name].value;
